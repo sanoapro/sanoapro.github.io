@@ -1,0 +1,1242 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mi estilo terapéutico — Martín Maldonado</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='88'%3E%F0%9F%A7%AD%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   TOKENS · capa 1 — primitivas
+   Paleta   : colors.csv #162 "Academic Journal / Scholarly Publishing"
+              (navy académico + oro de cita) sobre el sustrato crema de
+              styles.csv #61 "Nature Distilled".
+   Tipos    : typography.csv #41 "Academic/Research" — Crimson Pro +
+              Atkinson Hyperlegible.
+   Retícula : styles.csv #66 "Editorial Grid / Magazine".
+   ═══════════════════════════════════════════════════════════════ */
+:root{
+  --c-navy-950:#0C1A2B; --c-navy-900:#132840; --c-navy-700:#1E3A5F; --c-navy-500:#2C5282;
+  --c-navy-300:#7FA3CC; --c-navy-200:#A8C4E2; --c-navy-100:#CFDFF0;
+  --c-gold-800:#6E3206; --c-gold-700:#8A3F07; --c-gold-600:#B45309; --c-gold-400:#D08A34; --c-gold-300:#E0A85C;
+  --c-terra-700:#8C4B32; --c-terra-600:#A85F42; --c-terra-500:#C67B5C; --c-terra-300:#DFA98F;
+  --c-sage-700:#4B5C43; --c-sage-600:#5F7355; --c-sage-400:#8FA382; --c-sage-300:#A9BB9D;
+  --c-cream-50:#FEFCF9; --c-cream-100:#FBF8F3; --c-cream-200:#F4EEE4;
+  --c-cream-300:#E7DFD2; --c-cream-400:#D6C9B6;
+  --c-ink-900:#0F172A; --c-ink-700:#293544; --c-ink-600:#475569;
+  --c-night-950:#0E1218; --c-night-900:#14181F; --c-night-800:#1A1F28;
+  --c-night-700:#1F2630; --c-night-600:#2C3542; --c-night-500:#3B4656;
+  --c-fog-100:#EAE6DF; --c-fog-200:#C9C3BA; --c-fog-300:#9AA6B6;
+
+  /* ── capa 2 · semánticas (claro) ── */
+  --bg:var(--c-cream-100);
+  --bg-alt:var(--c-cream-200);
+  --bg-deep:var(--c-navy-900);
+  --stage-bg:#E8DFD1;
+  --surface:#FFFFFF;
+  --surface-2:var(--c-cream-50);
+  --fg:var(--c-ink-900);
+  --fg-muted:var(--c-ink-600);
+  --fg-faint:#66748A;
+  --fg-invert:var(--c-cream-100);
+  --primary:var(--c-navy-700);
+  --primary-soft:rgba(30,58,95,.08);
+  --on-primary:#FFFFFF;
+  --accent:var(--c-gold-600);
+  --accent-ink:var(--c-gold-700);
+  --accent-soft:rgba(180,83,9,.10);
+  --warm:var(--c-terra-600);
+  --warm-soft:rgba(198,123,92,.13);
+  --sage:var(--c-sage-600);
+  --sage-soft:rgba(95,115,85,.12);
+  --border:var(--c-cream-300);
+  --border-strong:var(--c-cream-400);
+  --hairline:rgba(15,23,42,.13);
+  --ring:var(--c-gold-600);
+  --sec-ink:#FFFFFF;
+  --shadow-sm:0 1px 2px rgba(19,40,64,.06);
+  --shadow-md:0 2px 4px rgba(19,40,64,.05),0 10px 28px -14px rgba(19,40,64,.28);
+  --photo-shadow:0 1px 2px rgba(19,40,64,.10),0 16px 34px -18px rgba(19,40,64,.5);
+  --grain-opacity:.055;
+
+  /* genograma */
+  --ge-line:#3E4C5E; --ge-node:#FFFFFF; --ge-stroke:var(--c-navy-700);
+  --ge-dead:#7E8DA1; --ge-close:var(--c-sage-600); --ge-conflict:var(--c-terra-600);
+  --ge-distant:#94A0B0; --ge-index:var(--c-gold-600);
+
+  /* gráfico (dataviz · serie única, trabajo = magnitud) */
+  --ch-bar:var(--c-navy-700);
+  --ch-bar-hi:var(--c-gold-600);
+  --ch-axis:var(--c-cream-400);
+  --ch-zero:#94A0B0;
+
+  /* ── capa 3 · componente ── */
+  --font-display:"Crimson Pro",Georgia,"Times New Roman",serif;
+  --font-body:"Atkinson Hyperlegible","Segoe UI",system-ui,-apple-system,sans-serif;
+  --fs-4xs:9px; --fs-3xs:10px; --fs-2xs:11.5px; --fs-xs:13px; --fs-sm:14.5px;
+  --fs-base:16.5px; --fs-md:18.5px; --fs-lg:22px; --fs-xl:27px;
+  --fs-2xl:34px; --fs-3xl:44px; --fs-4xl:56px; --fs-5xl:72px; --fs-6xl:92px;
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:22px;
+  --sp-6:30px; --sp-7:40px; --sp-8:54px; --sp-9:72px;
+  --r-sm:6px; --r-md:10px; --r-lg:16px;
+  --dur-enter:340ms; --dur-exit:180ms; --dur-slide:250ms;
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-inout:cubic-bezier(.4,0,.2,1);
+}
+
+/* ── oscuro · preferencia del sistema, guardada ── */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:var(--c-night-900); --bg-alt:var(--c-night-800); --bg-deep:#080B10;
+    --stage-bg:#070A0E; --surface:var(--c-night-700); --surface-2:var(--c-night-800);
+    --fg:var(--c-fog-100); --fg-muted:#AEB9C7; --fg-faint:#8A97A8; --fg-invert:var(--c-fog-100);
+    --primary:var(--c-navy-200); --primary-soft:rgba(168,196,226,.12); --on-primary:var(--c-night-950);
+    --accent:var(--c-gold-300); --accent-ink:#F2CE94; --accent-soft:rgba(224,168,92,.15);
+    --warm:var(--c-terra-300); --warm-soft:rgba(223,169,143,.15);
+    --sage:var(--c-sage-300); --sage-soft:rgba(169,187,157,.14);
+    --border:var(--c-night-600); --border-strong:var(--c-night-500);
+    --hairline:rgba(234,230,223,.14); --ring:var(--c-gold-300);
+    --sec-ink:var(--c-night-950);
+    --shadow-sm:0 1px 2px rgba(0,0,0,.45);
+    --shadow-md:0 2px 4px rgba(0,0,0,.35),0 10px 28px -14px rgba(0,0,0,.85);
+    --photo-shadow:0 1px 2px rgba(0,0,0,.55),0 16px 34px -18px rgba(0,0,0,.9);
+    --grain-opacity:0;
+    --ge-line:#96A4B7; --ge-node:var(--c-night-800); --ge-stroke:var(--c-navy-200);
+    --ge-dead:#75849A; --ge-close:var(--c-sage-300); --ge-conflict:var(--c-terra-300);
+    --ge-distant:#75849A; --ge-index:var(--c-gold-300);
+    --ch-bar:var(--c-navy-200); --ch-bar-hi:var(--c-gold-300);
+    --ch-axis:var(--c-night-500); --ch-zero:#75849A;
+  }
+}
+/* ── oscuro · elección explícita ── */
+:root[data-theme="dark"]{
+  --bg:var(--c-night-900); --bg-alt:var(--c-night-800); --bg-deep:#080B10;
+  --stage-bg:#070A0E; --surface:var(--c-night-700); --surface-2:var(--c-night-800);
+  --fg:var(--c-fog-100); --fg-muted:#AEB9C7; --fg-faint:#8A97A8; --fg-invert:var(--c-fog-100);
+  --primary:var(--c-navy-200); --primary-soft:rgba(168,196,226,.12); --on-primary:var(--c-night-950);
+  --accent:var(--c-gold-300); --accent-ink:#F2CE94; --accent-soft:rgba(224,168,92,.15);
+  --warm:var(--c-terra-300); --warm-soft:rgba(223,169,143,.15);
+  --sage:var(--c-sage-300); --sage-soft:rgba(169,187,157,.14);
+  --border:var(--c-night-600); --border-strong:var(--c-night-500);
+  --hairline:rgba(234,230,223,.14); --ring:var(--c-gold-300);
+  --sec-ink:var(--c-night-950);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.45);
+  --shadow-md:0 2px 4px rgba(0,0,0,.35),0 10px 28px -14px rgba(0,0,0,.85);
+  --photo-shadow:0 1px 2px rgba(0,0,0,.55),0 16px 34px -18px rgba(0,0,0,.9);
+  --grain-opacity:0;
+  --ge-line:#96A4B7; --ge-node:var(--c-night-800); --ge-stroke:var(--c-navy-200);
+  --ge-dead:#75849A; --ge-close:var(--c-sage-300); --ge-conflict:var(--c-terra-300);
+  --ge-distant:#75849A; --ge-index:var(--c-gold-300);
+  --ch-bar:var(--c-navy-200); --ch-bar-hi:var(--c-gold-300);
+  --ch-axis:var(--c-night-500); --ch-zero:#75849A;
+}
+
+/* ═══════════════ BASE ═══════════════ */
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;background:var(--stage-bg);color:var(--fg);
+  font-family:var(--font-body);font-size:var(--fs-base);
+  overflow:hidden;-webkit-font-smoothing:antialiased;
+  font-variant-numeric:tabular-nums;
+}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--ring);outline-offset:3px;border-radius:4px}
+
+/* ═══════════════ ESCENARIO 16:9 ═══════════════ */
+.stage{position:fixed;inset:0}
+.deck{
+  position:absolute;top:50%;left:50%;width:1280px;height:720px;
+  transform-origin:center center;transform:translate(-50%,-50%) scale(1);
+}
+.slide-wrap{
+  position:absolute;inset:0;opacity:0;visibility:hidden;
+  transition:opacity var(--dur-exit) var(--ease-inout),visibility 0s linear var(--dur-exit);
+}
+.slide-wrap.is-active{
+  opacity:1;visibility:visible;z-index:2;
+  transition:opacity var(--dur-slide) var(--ease-out),visibility 0s;
+}
+.slide{
+  width:1280px;height:720px;overflow:hidden;position:relative;
+  background:var(--bg);color:var(--fg);
+  padding:46px 72px 54px;
+  display:flex;flex-direction:column;
+  --sec:var(--primary);--sec-soft:var(--primary-soft);
+}
+/* grano de papel — refuerza el sustrato editorial; se apaga en oscuro e impresión */
+.slide::after{
+  content:"";position:absolute;inset:0;z-index:9;pointer-events:none;
+  opacity:var(--grain-opacity);mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* color de sección — vive en el propio .slide para sobrevivir al clon del overview */
+.slide[data-sec="1"]{--sec:var(--accent);  --sec-soft:var(--accent-soft)}
+.slide[data-sec="2"]{--sec:var(--primary); --sec-soft:var(--primary-soft)}
+.slide[data-sec="3"]{--sec:var(--sage);    --sec-soft:var(--sage-soft)}
+.slide[data-sec="4"]{--sec:var(--warm);    --sec-soft:var(--warm-soft)}
+.slide[data-sec="5"]{--sec:var(--accent);  --sec-soft:var(--accent-soft)}
+
+/* ═══════════════ ENCABEZADO ═══════════════ */
+.s-head{display:flex;align-items:flex-start;gap:16px;flex:0 0 auto;margin-bottom:12px}
+.sec-mark{
+  flex:0 0 auto;width:34px;height:34px;border-radius:7px;background:var(--sec);
+  color:var(--sec-ink);font-family:var(--font-display);font-weight:600;font-size:16px;
+  display:grid;place-items:center;letter-spacing:.02em;margin-top:3px;
+}
+.s-headtext{min-width:0;flex:1}
+.eyebrow{
+  font-size:var(--fs-2xs);letter-spacing:.18em;text-transform:uppercase;
+  font-weight:700;color:var(--sec);margin:0 0 3px;
+}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;margin:0;line-height:1.08}
+.s-title{font-size:var(--fs-2xl);letter-spacing:-.012em;color:var(--fg)}
+.s-sub{font-size:var(--fs-sm);color:var(--fg-muted);margin:6px 0 0;max-width:104ch;line-height:1.45}
+.rules{display:flex;align-items:center;flex:0 0 auto;margin-bottom:20px}
+.rules i{display:block;width:72px;height:3px;background:var(--sec);border-radius:2px}
+.rules span{display:block;flex:1;height:1px;background:var(--hairline)}
+
+.body{flex:1 1 auto;min-height:0;display:flex;gap:var(--sp-6)}
+
+/* ═══════════════ TEXTO ═══════════════ */
+p{margin:0 0 var(--sp-3);line-height:1.55}
+strong,b{font-weight:700;color:var(--fg)}
+.small{font-size:var(--fs-sm)}.xs{font-size:var(--fs-xs)}
+.muted{color:var(--fg-muted)}.faint{color:var(--fg-faint)}
+.label{
+  font-size:var(--fs-3xs);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--fg-faint);font-weight:700;margin:0 0 9px;
+}
+.label.sec{color:var(--sec)}
+.lede{font-size:var(--fs-md);line-height:1.5;color:var(--fg-muted)}
+.lede::first-letter{
+  float:left;font-family:var(--font-display);font-weight:600;
+  font-size:3.5em;line-height:.82;padding:.06em .1em 0 0;color:var(--sec);
+}
+
+ul.ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
+ul.ticks li{position:relative;padding-left:22px;font-size:var(--fs-sm);line-height:1.5;color:var(--fg-muted)}
+ul.ticks li::before{content:"";position:absolute;left:0;top:.62em;width:11px;height:2px;background:var(--sec)}
+ul.ticks li b{color:var(--fg)}
+ul.ticks.tight{gap:8px}
+ul.ticks.tight li{font-size:var(--fs-xs);line-height:1.45}
+
+ol.nums{list-style:none;margin:0;padding:0;counter-reset:n;display:flex;flex-direction:column;gap:13px}
+ol.nums li{counter-increment:n;display:flex;gap:13px;align-items:flex-start}
+ol.nums li::before{
+  content:counter(n);flex:0 0 auto;width:23px;height:23px;border-radius:50%;
+  border:1.5px solid var(--sec);color:var(--sec);
+  font-family:var(--font-display);font-size:13px;font-weight:600;
+  display:grid;place-items:center;margin-top:1px;
+}
+ol.nums li > div{min-width:0}
+ol.nums h4{font-size:var(--fs-sm);font-family:var(--font-body);font-weight:700;color:var(--fg);margin-bottom:3px}
+ol.nums p{font-size:var(--fs-xs);color:var(--fg-muted);margin:0;line-height:1.45}
+
+/* ═══════════════ CITAS ═══════════════ */
+.quote{
+  font-family:var(--font-display);font-style:italic;font-weight:400;
+  font-size:var(--fs-lg);line-height:1.32;color:var(--fg);
+  border-left:3px solid var(--sec);padding:2px 0 2px 20px;margin:0;
+}
+.quote.sm{font-size:var(--fs-md);line-height:1.38}
+.quote.xsm{font-size:var(--fs-sm);line-height:1.45}
+.quote cite{
+  display:block;font-style:normal;font-family:var(--font-body);font-size:var(--fs-3xs);
+  color:var(--fg-faint);margin-top:9px;letter-spacing:.14em;text-transform:uppercase;
+}
+
+/* ═══════════════ TARJETAS ═══════════════ */
+.card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);
+  padding:15px 17px;box-shadow:var(--shadow-sm);
+}
+.card h4{font-size:var(--fs-md);margin-bottom:6px;color:var(--fg)}
+.card h4.sm{font-size:var(--fs-sm);font-family:var(--font-body);font-weight:700;letter-spacing:.01em}
+.card p{font-size:var(--fs-xs);color:var(--fg-muted);margin:0;line-height:1.5}
+.card p + p{margin-top:7px}
+.card.sec{border-top:3px solid var(--sec)}
+.card.side{border-left:3px solid var(--sec)}
+.card.flat{background:var(--bg-alt);box-shadow:none}
+.card.warmc{border-left:3px solid var(--warm)}
+.card.sagec{border-left:3px solid var(--sage)}
+.card.goldc{border-left:3px solid var(--accent)}
+.card.midtext p{font-size:var(--fs-sm);line-height:1.52}
+.card.roomy{padding:21px 24px}
+.card.roomy h4{font-size:var(--fs-lg);margin-bottom:9px}
+.card.roomy h4.sm{font-size:var(--fs-md);font-family:var(--font-display);font-weight:600}
+.card.roomy p{font-size:var(--fs-sm);line-height:1.6}
+.card.roomy p + p{margin-top:11px}
+.card.big-n{display:grid;grid-template-columns:auto 1fr;gap:15px;align-items:start}
+.card.roomy.big-n{gap:19px}
+.card.roomy.big-n .n{font-size:var(--fs-3xl)}
+.card.big-n .n{
+  font-family:var(--font-display);font-size:var(--fs-2xl);line-height:.85;
+  color:var(--sec);opacity:.5;font-weight:600;
+}
+
+/* ═══════════════ CHIPS · TABLAS · AVISOS ═══════════════ */
+.chip{
+  display:inline-block;font-size:var(--fs-3xs);font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;padding:3px 8px;border-radius:99px;white-space:nowrap;
+}
+.chip.priv{background:var(--primary-soft);color:var(--primary)}
+.chip.opre{background:var(--warm-soft);color:var(--warm)}
+.chip.mix{background:var(--accent-soft);color:var(--accent-ink)}
+.chip.sec{background:var(--sec-soft);color:var(--sec)}
+
+table.grid{width:100%;border-collapse:collapse;font-size:var(--fs-xs)}
+table.grid th{
+  text-align:left;font-family:var(--font-body);font-size:var(--fs-3xs);letter-spacing:.14em;
+  text-transform:uppercase;color:var(--fg-faint);font-weight:700;
+  padding:0 10px 8px 0;border-bottom:1.5px solid var(--border-strong);
+}
+table.grid td{padding:8px 10px 8px 0;border-bottom:1px solid var(--border);vertical-align:top;color:var(--fg-muted);line-height:1.42}
+table.grid tr:last-child td{border-bottom:0}
+table.grid td.k{color:var(--fg);font-weight:700;width:30%}
+table.grid td.n{width:1%;white-space:nowrap;text-align:right}
+
+.banner{
+  background:var(--primary);color:var(--on-primary);border-radius:var(--r-md);
+  padding:15px 20px;font-family:var(--font-display);font-size:var(--fs-lg);
+  font-style:italic;line-height:1.32;
+}
+.banner b{color:inherit;font-style:normal}
+.banner.sm{font-size:var(--fs-md);padding:13px 17px}
+.banner.tint{
+  background:var(--sec-soft);color:var(--fg);border:1px solid var(--sec);
+  font-style:normal;font-family:var(--font-body);font-size:var(--fs-sm);line-height:1.5;
+}
+.note{
+  border:1px dashed var(--border-strong);border-radius:var(--r-md);padding:12px 15px;
+  font-size:var(--fs-2xs);color:var(--fg-muted);line-height:1.5;background:var(--bg-alt);
+}
+.note b{color:var(--fg)}
+.note.lock{display:flex;gap:12px;align-items:flex-start;border-style:solid;border-color:var(--sec);background:var(--sec-soft)}
+.note.lock svg{flex:0 0 auto;width:18px;height:18px;fill:var(--sec);margin-top:2px}
+
+.stat{display:flex;flex-direction:column;gap:3px}
+.stat .v{font-family:var(--font-display);font-size:var(--fs-3xl);line-height:.95;color:var(--sec);font-weight:600}
+.stat .k{font-size:var(--fs-3xs);letter-spacing:.14em;text-transform:uppercase;color:var(--fg-faint);font-weight:700;line-height:1.3}
+.statrow{display:grid;grid-auto-flow:column;gap:var(--sp-6);border-top:1px solid var(--hairline);padding-top:16px}
+
+/* ═══════════════ FOTOS ═══════════════ */
+figure{margin:0;min-width:0;min-height:0}
+.ph{overflow:hidden;border-radius:var(--r-md);background:var(--bg-alt);box-shadow:var(--photo-shadow);border:1px solid var(--border);min-height:0}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+figcaption{font-size:var(--fs-3xs);color:var(--fg-faint);margin-top:8px;letter-spacing:.03em;line-height:1.4}
+.bleed-r{position:absolute;top:0;right:0;bottom:0;width:44%;overflow:hidden;z-index:0}
+.bleed-r img{width:100%;height:100%;object-fit:cover}
+.bleed-r::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,var(--bg) 0%,rgba(0,0,0,0) 26%);
+}
+
+/* ═══════════════ MAQUETA ═══════════════ */
+.col{display:flex;flex-direction:column;min-width:0;min-height:0}
+.stack{display:flex;flex-direction:column;gap:var(--sp-4)}
+.stack-sm{display:flex;flex-direction:column;gap:11px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+
+.s-foot{
+  position:absolute;left:72px;right:72px;bottom:20px;display:flex;
+  justify-content:space-between;align-items:center;font-size:var(--fs-3xs);
+  color:var(--fg-faint);letter-spacing:.14em;text-transform:uppercase;
+  border-top:1px solid var(--hairline);padding-top:9px;z-index:2;
+}
+.s-foot .pg{color:var(--sec);font-weight:700}
+
+/* ═══════════════ DIVISORAS ═══════════════ */
+.slide.divider{background:var(--bg-alt);justify-content:center}
+.slide.divider.invert{background:var(--bg-deep);color:var(--fg-invert)}
+.slide.divider.invert .s-foot{color:rgba(234,230,223,.62);border-color:rgba(234,230,223,.2)}
+.slide.divider.invert .div-lead{color:rgba(234,230,223,.78)}
+.slide.divider.invert .div-list li{color:rgba(234,230,223,.7);border-color:rgba(234,230,223,.16)}
+.slide.divider.invert .div-list li b{color:var(--fg-invert)}
+.div-ghost{
+  position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  font-family:var(--font-display);font-weight:300;font-size:430px;line-height:.72;
+  color:transparent;-webkit-text-stroke:2px var(--sec);opacity:.24;
+  pointer-events:none;user-select:none;letter-spacing:-.03em;z-index:0;
+}
+.div-body{position:relative;z-index:1;max-width:62%}
+.div-kicker{
+  display:inline-flex;align-items:center;gap:12px;font-size:var(--fs-2xs);
+  letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--sec);margin-bottom:18px;
+}
+.div-kicker::before{content:"";width:44px;height:3px;background:var(--sec);border-radius:2px}
+.div-title{font-size:var(--fs-4xl);letter-spacing:-.022em;line-height:1.02}
+.div-lead{font-family:var(--font-display);font-style:italic;font-size:var(--fs-xl);
+  color:var(--fg-muted);line-height:1.28;margin:18px 0 0;max-width:32ch}
+.div-list{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+.div-list li{
+  font-size:var(--fs-xs);color:var(--fg-muted);padding:9px 0;
+  border-top:1px solid var(--hairline);display:flex;gap:12px;line-height:1.35;
+}
+.div-list li span{color:var(--sec);font-weight:700;flex:0 0 auto}
+.div-list li b{color:var(--fg);font-weight:700}
+
+/* ═══════════════ DECLARACIONES ═══════════════ */
+.slide.statement{justify-content:center;padding:46px 104px 54px}
+.st-mark{
+  font-family:var(--font-display);font-size:160px;line-height:.46;color:var(--sec);
+  opacity:.22;margin:0 0 4px -10px;user-select:none;
+}
+.st-quote{
+  font-family:var(--font-display);font-style:italic;font-weight:400;
+  font-size:var(--fs-3xl);line-height:1.2;color:var(--fg);
+  margin:0;max-width:26ch;letter-spacing:-.012em;
+}
+.st-quote b{font-style:normal;font-weight:600;color:var(--sec)}
+.st-cite{
+  font-size:var(--fs-2xs);letter-spacing:.18em;text-transform:uppercase;
+  color:var(--fg-faint);margin:26px 0 0;display:flex;align-items:center;gap:14px;
+}
+.st-cite::before{content:"";width:36px;height:1px;background:var(--border-strong)}
+.st-side{
+  position:absolute;right:104px;top:50%;transform:translateY(-50%);
+  width:282px;font-size:var(--fs-xs);color:var(--fg-muted);line-height:1.6;
+  border-left:1px solid var(--hairline);padding-left:26px;z-index:1;
+}
+.st-side b{color:var(--fg)}
+.st-side .label{margin-bottom:10px}
+
+/* ═══════════════ MOTION · motion.csv #10 y #7 ═══════════════ */
+.anim{opacity:0;transform:translateY(18px)}
+.slide-wrap.is-active .anim{
+  opacity:1;transform:none;
+  transition:opacity var(--dur-enter) var(--ease-out),transform var(--dur-enter) var(--ease-out);
+  transition-delay:calc(var(--i,0) * 70ms + 110ms);
+}
+
+/* ═══════════════ HUD ═══════════════ */
+.hud-progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:40;display:flex;gap:1.5px;padding:0 2px}
+.hud-progress i{flex:1;background:var(--hairline);border-radius:0 0 1px 1px;transition:background 200ms var(--ease-inout)}
+.hud-progress i.on{background:var(--tick)}
+.hud{
+  position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;
+  gap:6px;z-index:40;background:var(--surface);border:1px solid var(--border);border-radius:99px;
+  padding:5px 9px;box-shadow:var(--shadow-md);opacity:.4;transition:opacity 200ms var(--ease-inout);
+}
+.hud:hover,.hud:focus-within{opacity:1}
+.navbtn{
+  appearance:none;border:0;background:transparent;color:var(--fg-muted);width:30px;height:30px;
+  border-radius:50%;cursor:pointer;display:grid;place-items:center;
+  transition:background 150ms var(--ease-inout),color 150ms var(--ease-inout);
+}
+.navbtn svg{width:17px;height:17px;fill:currentColor}
+.navbtn:hover{background:var(--primary-soft);color:var(--primary)}
+.navbtn:disabled{opacity:.28;cursor:default}
+.counter{font-size:var(--fs-2xs);letter-spacing:.1em;color:var(--fg-muted);min-width:60px;text-align:center}
+.hint{position:fixed;bottom:19px;right:20px;z-index:40;font-size:var(--fs-3xs);color:var(--fg-faint);
+  letter-spacing:.1em;opacity:.55;text-transform:uppercase;transition:opacity 600ms var(--ease-inout);pointer-events:none}
+.hint.gone{opacity:0}
+kbd{font-family:var(--font-body);font-size:var(--fs-3xs);border:1px solid var(--border-strong);
+  border-bottom-width:2px;border-radius:4px;padding:1px 5px;color:var(--fg-muted)}
+
+/* ═══════════════ OVERVIEW ═══════════════ */
+.overview{position:fixed;inset:0;z-index:60;background:var(--stage-bg);overflow-y:auto;padding:28px 32px 44px;display:none}
+.overview.is-open{display:block}
+body.ov-open .stage,body.ov-open .hud,body.ov-open .hint{display:none}
+.ov-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px;color:var(--fg-muted);font-size:var(--fs-xs)}
+.ov-head h2{font-size:var(--fs-lg);color:var(--fg)}
+.ov-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:13px}
+.ov-sec{
+  grid-column:1/-1;display:flex;align-items:center;gap:13px;margin:16px 0 -2px;
+  font-size:var(--fs-3xs);letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--tick);
+}
+.ov-sec::after{content:"";flex:1;height:1px;background:var(--hairline)}
+.ov-sec:first-child{margin-top:0}
+.thumb{
+  position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:var(--r-sm);
+  border:1px solid var(--border);box-shadow:var(--shadow-sm);cursor:pointer;background:var(--bg);padding:0;
+  transition:transform 160ms var(--ease-out),box-shadow 160ms var(--ease-out);
+}
+.thumb:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.thumb.is-current{outline:3px solid var(--accent);outline-offset:2px}
+/* zoom en vez de transform: obliga a re-maquetar a tamaño pequeño, y así el
+   texto SVG del genograma se dibuja a la escala correcta (con transform,
+   Chromium lo rasteriza a tamaño completo) */
+.thumb .slide{position:absolute;top:0;left:0;zoom:var(--ts,.15);pointer-events:none}
+.thumb .num{position:absolute;left:7px;bottom:5px;z-index:10;font-size:10px;font-weight:700;
+  color:var(--on-primary);background:var(--primary);border-radius:4px;padding:1px 6px;letter-spacing:.05em}
+
+/* ═══════════════ MOVIMIENTO REDUCIDO ═══════════════ */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;transition-delay:0ms !important;
+  }
+  .anim{opacity:1 !important;transform:none !important}
+}
+
+/* ═══════════════ IMPRESIÓN / PDF ═══════════════ */
+@page{size:1280px 720px;margin:0}
+@media print{
+  html,body{overflow:visible;background:#fff;height:auto}
+  .hud,.hud-progress,.hint,.overview{display:none !important}
+  .stage{position:static}
+  .deck{position:static;transform:none !important;width:auto;height:auto}
+  .slide-wrap{position:static !important;opacity:1 !important;visibility:visible !important;
+    break-inside:avoid;page-break-inside:avoid;break-after:page;page-break-after:always}
+  .slide-wrap:last-child{break-after:auto;page-break-after:auto}
+  .slide{box-shadow:none;break-inside:avoid;page-break-inside:avoid}
+  .slide::after{display:none}
+  .anim{opacity:1 !important;transform:none !important}
+  .ph,.card{box-shadow:none}
+}
+
+/* ═══════════════ COMPONENTES PROPIOS DE ESTE DECK ═══════════════ */
+
+/* ficha de modelo · pares clave–valor */
+dl.kv{margin:0;display:grid;grid-template-columns:auto 1fr;gap:9px 15px;font-size:var(--fs-xs)}
+dl.kv dt{
+  font-size:var(--fs-3xs);letter-spacing:.14em;text-transform:uppercase;font-weight:700;
+  color:var(--fg-faint);padding-top:2px;white-space:nowrap;
+}
+dl.kv dd{margin:0;color:var(--fg-muted);line-height:1.45}
+dl.kv dd b{color:var(--fg)}
+
+/* fila de etiquetas */
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+
+/* arco de sesiones · terapia breve */
+.arc{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;position:relative}
+.arc::before{content:"";position:absolute;left:6%;right:6%;top:13px;height:2px;background:var(--hairline)}
+.arc > div{position:relative;padding:0 10px;text-align:center}
+.arc .dot{
+  width:26px;height:26px;border-radius:50%;background:var(--bg);border:2px solid var(--sec);
+  color:var(--sec);font-family:var(--font-display);font-weight:600;font-size:12px;
+  display:grid;place-items:center;margin:0 auto 10px;position:relative;z-index:1;
+}
+.arc .dot.filled{background:var(--sec);color:var(--sec-ink)}
+.arc h5{
+  font-family:var(--font-body);font-size:var(--fs-2xs);font-weight:700;color:var(--fg);
+  margin:0 0 4px;letter-spacing:.02em;
+}
+.arc p{font-size:var(--fs-3xs);color:var(--fg-muted);margin:0;line-height:1.42}
+
+/* diagrama de externalización */
+.dx{width:100%;height:auto;display:block;overflow:visible}
+.dx .dx-panel{fill:var(--surface-2);stroke:var(--border);stroke-width:1}
+.dx .dx-fig{fill:var(--surface);stroke:var(--primary);stroke-width:2}
+.dx .dx-prob{fill:var(--warm-soft);stroke:var(--warm);stroke-width:2}
+.dx .dx-prob-solid{fill:var(--warm);opacity:.22}
+.dx .dx-link{stroke:var(--border-strong);stroke-width:1.5;fill:none}
+.dx .dx-aim{stroke:var(--sec);stroke-width:2;fill:none;stroke-dasharray:5 4}
+.dx .dx-t{font-family:var(--font-body);font-size:11px;fill:var(--fg-muted)}
+.dx .dx-t.k{font-weight:700;fill:var(--fg);font-size:12px}
+.dx .dx-t.q{font-family:var(--font-display);font-style:italic;font-size:14px;fill:var(--fg)}
+.dx .dx-lbl{
+  font-family:var(--font-body);font-size:9.5px;font-weight:700;letter-spacing:.14em;
+  fill:var(--fg-faint);text-transform:uppercase;
+}
+
+/* bloque de código / pregunta guion */
+.script{
+  background:var(--bg-alt);border-left:3px solid var(--sec);border-radius:0 var(--r-sm) var(--r-sm) 0;
+  padding:10px 14px;font-size:var(--fs-xs);color:var(--fg-muted);line-height:1.5;
+}
+.script b{color:var(--fg)}
+.script + .script{margin-top:8px}
+/* ── declaraciones sobre fondo profundo · el texto y el acento deben
+      aclararse: .st-quote hereda --fg (tinta oscura) y sobre navy no cumple AA ── */
+.slide.divider.invert .st-quote{color:var(--fg-invert)}
+.slide.divider.invert .quote{color:var(--fg-invert);border-color:var(--sec)}
+.slide.divider.invert .st-cite::before{background:rgba(234,230,223,.32)}
+.slide.divider.invert .st-side b{color:var(--fg-invert)}
+.slide.divider.invert[data-sec="1"],
+.slide.divider.invert[data-sec="5"]{--sec:var(--c-gold-300);--sec-soft:rgba(224,168,92,.16)}
+.slide.divider.invert[data-sec="2"]{--sec:var(--c-navy-200);--sec-soft:rgba(168,196,226,.16)}
+.slide.divider.invert[data-sec="3"]{--sec:var(--c-sage-300);--sec-soft:rgba(169,187,157,.16)}
+.slide.divider.invert[data-sec="4"]{--sec:var(--c-terra-300);--sec-soft:rgba(223,169,143,.16)}
+/* ── lista de fortalezas por rango ── */
+.rk{display:grid;grid-template-columns:24px 1fr;gap:11px;align-items:baseline;
+    padding:8px 0;border-top:1px solid var(--hairline)}
+.rk:first-child{border-top:0;padding-top:0}
+.rk .n{font-family:var(--font-display);font-size:var(--fs-md);color:var(--sec);
+       font-weight:600;line-height:1;text-align:right}
+.rk h5{font-family:var(--font-body);font-size:var(--fs-xs);font-weight:700;
+       margin:0 0 2px;color:var(--fg);letter-spacing:.01em}
+.rk .dm{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+        color:var(--fg-faint);font-weight:700}
+.rk p{font-size:var(--fs-2xs);color:var(--fg-muted);margin:0;line-height:1.42}
+
+/* ── dot plot de rangos · una sola serie, dos estados (principal / resto);
+      la identidad la porta la etiqueta de fila, nunca el color ── */
+.dp{width:100%;height:auto;display:block;overflow:visible}
+.dp .dp-lbl{font-family:var(--font-body);font-size:11.5px;font-weight:700;fill:var(--fg)}
+.dp .dp-sub{font-family:var(--font-body);font-size:10px;fill:var(--fg-faint)}
+.dp .dp-ax{font-family:var(--font-body);font-size:10px;fill:var(--fg-faint);letter-spacing:.05em}
+.dp .dp-grid{stroke:var(--ch-axis);stroke-width:1}
+.dp .dp-row{stroke:var(--hairline);stroke-width:1}
+.dp .dp-band{fill:var(--sec-soft)}
+.dp .dp-dot{fill:var(--ch-bar)}
+.dp .dp-dot.hi{fill:var(--ch-bar-hi);stroke:var(--surface);stroke-width:2}
+</style>
+</head>
+<body>
+<div class="hud-progress" id="bar" aria-hidden="true"></div>
+<main class="stage" id="stage">
+<div class="deck" id="deck">
+<!-- ══════════════════════════════ 01 · PORTADA ══════════════════════════════ -->
+<div class="slide-wrap" data-title="Portada" data-sec="0">
+<section class="slide" data-sec="0" style="justify-content:center;padding:56px 72px 64px">
+  <div class="div-ghost" style="right:-40px;font-size:520px;-webkit-text-stroke-width:0;opacity:.09;filter:grayscale(1)" aria-hidden="true">🧭</div>
+  <div style="position:relative;z-index:1;display:grid;grid-template-columns:8px 1fr;gap:38px;align-items:stretch" data-stagger>
+    <div style="background:var(--accent);border-radius:5px" class="anim"></div>
+    <div>
+      <p class="eyebrow anim" style="color:var(--accent);margin-bottom:22px">Instituto Tzapopan · Maestría en Terapia Familiar Sistémica</p>
+      <h1 class="anim" style="font-size:var(--fs-5xl);line-height:1.0;margin:0;letter-spacing:-.028em;max-width:17ch;font-weight:600">
+        Mi estilo<br><span style="color:var(--primary)">terapéutico</span>
+      </h1>
+      <p class="anim" style="font-family:var(--font-display);font-style:italic;font-size:var(--fs-xl);
+         color:var(--fg-muted);margin:24px 0 0;max-width:40ch;line-height:1.26">
+        Cómo miro, cómo trabajo, con quién trabajo mejor — y qué es lo que no voy a ver.
+      </p>
+      <div class="anim" style="height:1px;background:var(--hairline);margin:44px 0 24px;max-width:720px"></div>
+      <div class="anim" style="display:flex;gap:64px;align-items:baseline;flex-wrap:wrap">
+        <div>
+          <p class="label" style="margin-bottom:5px">Presenta</p>
+          <p style="font-family:var(--font-display);font-size:var(--fs-lg);margin:0;color:var(--fg)">Martín Maldonado Barragán</p>
+        </div>
+        <div>
+          <p class="label" style="margin-bottom:5px">En una línea</p>
+          <p class="small muted" style="margin:0;max-width:44ch;line-height:1.35">Narrativo en la posición · estratégico en el método · breve en el encuadre</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ══════════════════════════════ 02 · DE DÓNDE VIENE ══════════════════════════════ -->
+<div class="slide-wrap" data-title="De dónde viene" data-sec="1">
+<section class="slide" data-sec="1">
+  <div class="s-head">
+    <span class="sec-mark" aria-hidden="true">1</span>
+    <div class="s-headtext">
+      <p class="eyebrow">Origen</p>
+      <h2 class="s-title">De dónde viene</h2>
+      <p class="s-sub">Cuatro cosas que no aprendí en un aula y que hoy son mi instrumento de trabajo.</p>
+    </div>
+  </div>
+  <div class="rules"><i></i><span></span></div>
+  <div class="body" style="flex-direction:column;gap:18px" data-stagger>
+    <div class="grid4" style="flex:1;min-height:0;align-content:center">
+      <div class="card big-n sec midtext anim" style="align-content:start">
+        <span class="n">01</span>
+        <div><h4 class="sm">Once años de vida religiosa</h4>
+        <p>Escuchar largo sin interrumpir, el rito y la metáfora como lenguaje serio, y una práctica diaria de examinarme por escrito.</p></div>
+      </div>
+      <div class="card big-n sec midtext anim" style="align-content:start">
+        <span class="n">02</span>
+        <div><h4 class="sm">La rebelión contra los sistemas</h4>
+        <p>Salí por decisión propia de una institución que me organizaba la vida entera. Desde entonces sospecho del dispositivo antes que de la persona.</p></div>
+      </div>
+      <div class="card big-n sec midtext anim" style="align-content:start">
+        <span class="n">03</span>
+        <div><h4 class="sm">La reflexión filosófica</h4>
+        <p>Años de preguntar por el sentido de la vida y por las estructuras de poder. Entro por el sentido y regreso por la emoción.</p></div>
+      </div>
+      <div class="card big-n sec midtext anim" style="align-content:start">
+        <span class="n">04</span>
+        <div><h4 class="sm">La convivencia con varones</h4>
+        <p>Seminaristas, campesinos, obreros, vendedores, profesores, amigos. Casi siempre en contextos donde no había mujeres delante.</p></div>
+      </div>
+    </div>
+    <div class="banner tint anim" style="flex:0 0 auto">
+      Las cuatro empujan en la misma dirección: <b>mirar primero el sistema y después a la persona</b>.
+    </div>
+  </div>
+  <div class="s-foot"><span>Mi estilo terapéutico</span><span class="pg">02 / 10</span></div>
+</section>
+</div>
+
+<!-- ══════════════════════════════ 03 · CÓMO MIRO ══════════════════════════════ -->
+<div class="slide-wrap" data-title="Cómo miro el malestar" data-sec="1">
+<section class="slide" data-sec="1">
+  <div class="s-head">
+    <span class="sec-mark" aria-hidden="true">2</span>
+    <div class="s-headtext">
+      <p class="eyebrow">La mirada</p>
+      <h2 class="s-title">Cómo miro el malestar</h2>
+      <p class="s-sub">Veo antes la estructura que atraviesa a la familia que la pelea que tengo enfrente.</p>
+    </div>
+  </div>
+  <div class="rules"><i></i><span></span></div>
+  <div class="body" style="gap:34px;align-items:center">
+    <div class="col" style="flex:1.1;gap:18px" data-stagger>
+      <blockquote class="quote anim">Cuando una familia me trae un síntoma, mi primera pregunta no es qué le pasa a esta persona, sino <b>qué sistema está hablando a través de ella</b>.</blockquote>
+      <ul class="ticks anim">
+        <li>Pregunto <b>de quién es esa voz</b> que le dice que debería aguantar.</li>
+        <li>Pregunto <b>a quién le sirve</b> que las cosas sigan siendo así.</li>
+        <li>El género, la clase, la religión y la institución no son telón de fondo: <b>son parte del problema</b>.</li>
+      </ul>
+    </div>
+    <div class="col" style="flex:1;gap:16px" data-stagger>
+      <div class="card sec roomy anim">
+        <h4 class="sm">Y sobre el cambio</h4>
+        <p>No creo en las revelaciones ni en las catarsis. El motor del cambio es que alguien <b>recupere opciones</b> donde el sistema se las había cerrado.</p>
+        <p>Por eso trabajo con excepciones, con actos y con acuerdos verificables en la semana que sigue.</p>
+      </div>
+      <blockquote class="quote sm anim">Mi propia vida cambió el día que tomé una decisión que nadie había tomado por mí.</blockquote>
+    </div>
+  </div>
+  <div class="s-foot"><span>Mi estilo terapéutico</span><span class="pg">03 / 10</span></div>
+</section>
+</div>
+
+<!-- ══════════════════════════════ 04 · EL PROBLEMA, AFUERA ══════════════════════════════ -->
+<div class="slide-wrap" data-title="El problema, afuera" data-sec="3">
+<section class="slide" data-sec="3">
+  <div class="s-head">
+    <span class="sec-mark" aria-hidden="true">3</span>
+    <div class="s-headtext">
+      <p class="eyebrow">La técnica</p>
+      <h2 class="s-title">Le pongo nombre al problema y lo saco de la persona</h2>
+      <p class="s-sub">La persona no es el problema: el problema es el problema. Y una vez afuera, se le puede hacer frente entre dos.</p>
+    </div>
+  </div>
+  <div class="rules"><i></i><span></span></div>
+  <div class="body" style="flex-direction:column;gap:16px" data-stagger>
+    <div class="anim" style="flex:1;min-height:0;display:flex;align-items:center">
+      <svg class="dx" viewBox="0 0 900 300" role="img" aria-labelledby="dxt dxd">
+        <title id="dxt">De la identidad fusionada con el problema a la identidad separada del problema</title>
+        <desc id="dxd">A la izquierda, la persona y el problema aparecen como una sola cosa: dice «soy ansioso». A la derecha, el problema aparece afuera y con nombre propio, mientras la persona y el terapeuta lo miran juntos.</desc>
+
+        <rect class="dx-panel" x="2" y="2" width="416" height="296" rx="10"></rect>
+        <text class="dx-lbl" x="24" y="30">Antes · la persona y el problema, una misma cosa</text>
+        <circle class="dx-fig" cx="210" cy="152" r="82"></circle>
+        <ellipse class="dx-prob-solid" cx="210" cy="158" rx="50" ry="42"></ellipse>
+        <text class="dx-t k" x="210" y="98" text-anchor="middle">Persona</text>
+        <text class="dx-t" x="210" y="155" text-anchor="middle">el problema,</text>
+        <text class="dx-t" x="210" y="171" text-anchor="middle">adentro</text>
+        <text class="dx-t q" x="210" y="272" text-anchor="middle">«Soy ansioso»</text>
+
+        <rect class="dx-panel" x="482" y="2" width="416" height="296" rx="10"></rect>
+        <text class="dx-lbl" x="504" y="30">Después · el problema afuera, con nombre propio</text>
+        <circle class="dx-fig" cx="572" cy="112" r="40"></circle>
+        <text class="dx-t k" x="572" y="117" text-anchor="middle">Persona</text>
+        <circle class="dx-fig" cx="572" cy="212" r="40"></circle>
+        <text class="dx-t k" x="572" y="217" text-anchor="middle">Terapeuta</text>
+        <path class="dx-link" d="M618 82 q22 8 22 80 q0 72 -22 80"></path>
+        <text class="dx-lbl" x="700" y="140" text-anchor="middle">un equipo</text>
+        <line class="dx-aim" x1="646" y1="162" x2="742" y2="162"></line>
+        <polygon points="742,154 760,162 742,170" style="fill:var(--sec)"></polygon>
+        <ellipse class="dx-prob" cx="822" cy="162" rx="60" ry="52"></ellipse>
+        <text class="dx-t q" x="822" y="167" text-anchor="middle">El dictador</text>
+        <text class="dx-t q" x="700" y="272" text-anchor="middle">«Hoy me visitó el dictador»</text>
+      </svg>
+    </div>
+    <div class="grid4 anim" style="flex:0 0 auto">
+      <div class="card flat"><h4 class="sm">1 · Nombrarlo</h4><p>El nombre lo pone la persona, con sus palabras. Nunca yo.</p></div>
+      <div class="card flat"><h4 class="sm">2 · Describirlo</h4><p>Cómo se comporta, cuándo llega, qué tono usa, qué le promete.</p></div>
+      <div class="card flat"><h4 class="sm">3 · Medir su influencia</h4><p>Qué le ha quitado, en qué relaciones se metió, qué le hizo creer de sí misma.</p></div>
+      <div class="card flat"><h4 class="sm">4 · Invertir la mirada</h4><p>¿Y cuándo no pudo con usted? Ahí empieza la historia alternativa.</p></div>
+    </div>
+  </div>
+  <div class="s-foot"><span>Mi estilo terapéutico</span><span class="pg">04 / 10</span></div>
+</section>
+</div>
+
+<!-- ══════════════════════════════ 05 · EL PROCESO ══════════════════════════════ -->
+<div class="slide-wrap" data-title="Cómo conduzco el proceso" data-sec="3">
+<section class="slide" data-sec="3">
+  <div class="s-head">
+    <span class="sec-mark" aria-hidden="true">4</span>
+    <div class="s-headtext">
+      <p class="eyebrow">El encuadre</p>
+      <h2 class="s-title">Cómo conduzco el proceso</h2>
+      <p class="s-sub">Foco acotado, objetivo negociado y un número de sesiones que se revisa en voz alta. No por eficiencia: un proceso sin horizonte también es una forma de poder.</p>
+    </div>
+  </div>
+  <div class="rules"><i></i><span></span></div>
+  <div class="body" style="flex-direction:column;gap:22px" data-stagger>
+    <div class="grid4 anim" style="flex:0 0 auto">
+      <div class="card side"><h4 class="sm">Foco negociado</h4><p>Un problema, dicho con las palabras de quien consulta, acordado en las primeras sesiones.</p></div>
+      <div class="card side"><h4 class="sm">Objetivo observable</h4><p>En qué se notaría, y quién más se daría cuenta, si esto mejorara.</p></div>
+      <div class="card side"><h4 class="sm">Recursos, no carencias</h4><p>La persona ya hizo cosas que funcionaron. El trabajo es encontrarlas y ampliarlas.</p></div>
+      <div class="card side"><h4 class="sm">Revisión pactada</h4><p>Cada cierto número de sesiones detenemos el proceso y decidimos juntos si sigue.</p></div>
+    </div>
+    <div class="anim" style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:18px">
+      <p class="label sec" style="margin:0">El arco típico</p>
+      <div class="arc">
+        <div><div class="dot filled">1</div><h5>Sesiones 1 – 2</h5><p>Motivo, encuadre y foco. Primer nombre para el problema.</p></div>
+        <div><div class="dot filled">2</div><h5>Sesiones 3 – 5</h5><p>Qué le ha quitado el problema y dónde manda.</p></div>
+        <div><div class="dot filled">3</div><h5>Sesiones 6 – 8</h5><p>Cuándo no pudo con usted, y qué dice eso de usted.</p></div>
+        <div><div class="dot">4</div><h5>Sesiones 9 – 10</h5><p>Consolidación: documento, testigos, acuerdos.</p></div>
+        <div><div class="dot">·</div><h5>Cierre</h5><p>Qué se lleva, qué señales vigilar, la puerta abierta.</p></div>
+      </div>
+    </div>
+    <div class="banner tint anim" style="flex:0 0 auto">
+      Si a la sesión seis no hay movimiento, <b>el que revisa su hipótesis soy yo</b> — no la familia la que «no colabora».
+    </div>
+  </div>
+  <div class="s-foot"><span>Mi estilo terapéutico</span><span class="pg">05 / 10</span></div>
+</section>
+</div>
+
+<!-- ══════════════════════════════ 06 · CON QUIÉN ══════════════════════════════ -->
+<div class="slide-wrap" data-title="Con quién trabajo mejor" data-sec="2">
+<section class="slide" data-sec="2">
+  <div class="s-head">
+    <span class="sec-mark" aria-hidden="true">5</span>
+    <div class="s-headtext">
+      <p class="eyebrow">El nicho</p>
+      <h2 class="s-title">Con quién trabajo mejor</h2>
+      <p class="s-sub">Varones adultos y mandatos de masculinidad. Habité una masculinidad institucional cerrada desde adentro <b>y fui vulnerable dentro de ella</b>.</p>
+    </div>
+  </div>
+  <div class="rules"><i></i><span></span></div>
+  <div class="body" style="gap:30px">
+    <div class="col" style="flex:1.1;gap:16px;justify-content:center" data-stagger>
+      <ul class="ticks anim">
+        <li>Sé <b>cómo hablan los hombres cuando no hay mujeres delante</b>, y sé sobre todo lo que se calla.</li>
+        <li>Reconozco el mandato antes de que él lo nombre: proveer o no valer, resolver solo, no pedir ayuda, no llorar delante de nadie.</li>
+        <li>La culpa religiosa y la sexualidad vivida como falta me resultan terreno conocido, no tema incómodo.</li>
+      </ul>
+      <div class="card goldc anim">
+        <h4 class="sm">El mandato más silencioso</h4>
+        <p>No tener a quién contarle. Muchos llegan a terapia porque es el <b>primer lugar donde está permitido decirlo en voz alta</b> — y eso, por sí solo, ya es la mitad del trabajo.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;gap:14px" data-stagger>
+      <figure class="anim" style="display:flex;flex-direction:column;flex:1;min-height:0">
+        <div class="ph" style="flex:1"><img src="assets/Fotos/amigos%20de%20mart%C3%ADn.jpg" alt="Martín con un grupo de amigos varones" loading="lazy"></div>
+        <figcaption>El material clínico que traigo de la biografía y no de un manual.</figcaption>
+      </figure>
+      <div class="banner tint anim">
+        Es donde entiendo el idioma <b>sin traducir</b>. Por eso lo reclamo explícitamente en vez de esperar a que me toque por casualidad.
+      </div>
+    </div>
+  </div>
+  <div class="s-foot"><span>Mi estilo terapéutico</span><span class="pg">06 / 10</span></div>
+</section>
+</div>
+
+<!-- ══════════════════════════════ 07 · CON QUÉ ══════════════════════════════ -->
+<div class="slide-wrap" data-title="Con qué trabajo" data-sec="2">
+<section class="slide" data-sec="2">
+  <div class="s-head">
+    <span class="sec-mark" aria-hidden="true">6</span>
+    <div class="s-headtext">
+      <p class="eyebrow">Las herramientas</p>
+      <h2 class="s-title">Con qué trabajo</h2>
+      <p class="s-sub">No improviso el camino. Elijo qué recurso entra, en qué momento y por qué — y lo digo en voz alta.</p>
+    </div>
+  </div>
+  <div class="rules"><i></i><span></span></div>
+  <div class="body" style="flex-direction:column;gap:18px" data-stagger>
+    <div class="grid3" style="flex:1;min-height:0;align-content:center">
+      <div class="card big-n sec midtext anim" style="align-content:start">
+        <span class="n">01</span>
+        <div><h4 class="sm">Documentos y cartas</h4>
+        <p>Le escribo a la persona lo que dijo, con sus palabras. El relato nuevo queda fuera de mi cabeza y en manos de quien lo protagoniza.</p></div>
+      </div>
+      <div class="card big-n sec midtext anim" style="align-content:start">
+        <span class="n">02</span>
+        <div><h4 class="sm">Genograma digital</h4>
+        <p>Editable y versionado: el mapa familiar deja de ser un dibujo de una sola vez y se vuelve una hipótesis que se actualiza y se lleva a supervisión.</p></div>
+      </div>
+      <div class="card big-n sec midtext anim" style="align-content:start">
+        <span class="n">03</span>
+        <div><h4 class="sm">Seguimiento entre sesiones</h4>
+        <p>Registros breves en el teléfono. Llegamos a la sesión con lo que pasó esa semana, no con recuerdos reconstruidos.</p></div>
+      </div>
+      <div class="card big-n sec midtext anim" style="align-content:start">
+        <span class="n">04</span>
+        <div><h4 class="sm">Teleterapia</h4>
+        <p>Amplía el acceso justo en mi nicho: varones que no pedirían una cita presencial, y familias que viven lejos del consultorio.</p></div>
+      </div>
+      <div class="card big-n sec midtext anim" style="align-content:start">
+        <span class="n">05</span>
+        <div><h4 class="sm">La red del consultante</h4>
+        <p>Quién más puede sostener el cambio entre sesión y sesión. La terapia es una hora; la semana tiene ciento sesenta y siete más.</p></div>
+      </div>
+      <div class="card sec roomy anim" style="background:var(--sec-soft);border-color:var(--sec);box-shadow:none;display:flex;flex-direction:column;justify-content:center">
+        <p style="font-family:var(--font-display);font-style:italic;font-size:var(--fs-md);line-height:1.35;color:var(--fg);margin:0">La regla: la herramienta entra si le devuelve poder al consultante. Si solo me da comodidad a mí, se queda fuera.</p>
+      </div>
+    </div>
+    <div class="note lock anim" style="flex:0 0 auto">
+      <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM140,150.22V172a12,12,0,0,1-24,0V150.22a20,20,0,1,1,24,0Z"/></svg>
+      <div><b>Lo que no delego a ninguna herramienta:</b> el vínculo, la decisión clínica, el juicio ético, la evaluación de riesgo — y el nombre del problema, que sigue poniéndolo la persona.</div>
+    </div>
+  </div>
+  <div class="s-foot"><span>Mi estilo terapéutico</span><span class="pg">07 / 10</span></div>
+</section>
+</div>
+
+<!-- ══════════════════════════════ 08 · MI FIRMA ══════════════════════════════ -->
+<div class="slide-wrap" data-title="Mi firma" data-sec="4">
+<section class="slide" data-sec="4">
+  <div class="s-head">
+    <span class="sec-mark" aria-hidden="true">7</span>
+    <div class="s-headtext">
+      <p class="eyebrow">La firma</p>
+      <h2 class="s-title">Lo que me distingue</h2>
+      <p class="s-sub">Tres rasgos que no son una aspiración: son lo que ya pasa cuando trabajo.</p>
+    </div>
+  </div>
+  <div class="rules"><i></i><span></span></div>
+  <div class="body" style="gap:34px;align-items:center">
+    <div class="col" style="flex:1.25" data-stagger>
+      <ol class="nums anim" style="gap:22px">
+        <li><div>
+          <h4>Entro por el sentido y regreso por la emoción</h4>
+          <p>Mi instrumento principal es la comprensión rápida. Es un estilo poco común y legítimo — pero tengo que nombrarlo en sesión, porque si no <b>se lee como frialdad</b>.</p>
+        </div></li>
+        <li><div>
+          <h4>Mi sensibilidad espontánea es al poder institucional</h4>
+          <p>No al conflicto interpersonal. Veo antes la estructura que atraviesa a la familia que la pelea que tengo enfrente.</p>
+        </div></li>
+        <li><div>
+          <h4>Soy estratégico con los medios, nunca con el sentido</h4>
+          <p>Diseño la secuencia, el foco, los recursos y el tiempo. <b>No improviso el camino, pero no decido el destino:</b> ese lo pone quien consulta.</p>
+        </div></li>
+      </ol>
+    </div>
+    <div class="col" style="flex:.9;gap:16px" data-stagger>
+      <div class="card sec roomy anim">
+        <h4 class="sm">Cómo suena en la primera sesión</h4>
+        <p>«Voy a hacerle bastantes preguntas, y algunas van a parecer que se van por las ramas: es mi manera de entender qué está en juego. Si en algún momento siente que me fui a la cabeza y lo dejé a usted solo con lo que siente, dígamelo y regresamos.»</p>
+      </div>
+      <div class="note anim">
+        <b>Por qué lo anuncio.</b> Un estilo que no se declara obliga al consultante a adivinarlo. Y adivinar al terapeuta es trabajo que le estoy pasando a quien vino a pedir ayuda.
+      </div>
+    </div>
+  </div>
+  <div class="s-foot"><span>Mi estilo terapéutico</span><span class="pg">08 / 10</span></div>
+</section>
+</div>
+
+<!-- ══════════════════════════════ 09 · LÍMITES ══════════════════════════════ -->
+<div class="slide-wrap" data-title="Mis límites y sus antídotos" data-sec="4">
+<section class="slide" data-sec="4">
+  <div class="s-head">
+    <span class="sec-mark" aria-hidden="true">8</span>
+    <div class="s-headtext">
+      <p class="eyebrow">El reverso</p>
+      <h2 class="s-title">Mis límites, y el antídoto de cada uno</h2>
+      <p class="s-sub">Cada rasgo, llevado un paso más allá, se vuelve daño. Estos cinco los llevo escritos a supervisión.</p>
+    </div>
+  </div>
+  <div class="rules"><i></i><span></span></div>
+  <div class="body" style="flex-direction:column;gap:16px" data-stagger>
+    <table class="grid anim" style="flex:1">
+      <thead><tr><th style="width:24%">Riesgo</th><th style="width:38%">Cómo se ve en sesión</th><th>Antídoto que me impongo</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="k">Impaciencia por resolver</td>
+          <td>Cierro la hipótesis antes de tiempo y empujo cambios que la familia no pidió.</td>
+          <td>Ninguna tarea antes de haber medido la influencia del problema. Y pregunto: <b>¿qué querría usted que pasara hoy, aquí?</b></td>
+        </tr>
+        <tr>
+          <td class="k">Racionalidad como defensa</td>
+          <td>Entiendo rápido y me salto lo que se está sintiendo en la sala.</td>
+          <td>Nombro mi entrada en voz alta y devuelvo al cuerpo: <b>¿dónde le pega eso ahorita?</b></td>
+        </tr>
+        <tr>
+          <td class="k">Politizar antes de tiempo</td>
+          <td>Llego con la crítica del sistema cuando la persona todavía vive el dolor como algo íntimo y suyo.</td>
+          <td>Primero el relato, después el contexto. <b>El mandato lo nombra la persona</b>; yo solo pregunto de dónde le llegó.</td>
+        </tr>
+        <tr>
+          <td class="k">Externalizar de más</td>
+          <td>El problema afuera puede volverse coartada: «no fui yo, fue el dictador». Grave si hay violencia.</td>
+          <td>Se externaliza el <b>mandato</b>, nunca el <b>acto</b>. La responsabilidad no se externaliza jamás; con violencia, la seguridad va antes que el relato.</td>
+        </tr>
+        <tr>
+          <td class="k">Sobre-identificación con el varón</td>
+          <td>Hablo su idioma tan bien que puedo aliarme con él y no oír a quien paga el costo de su mandato.</td>
+          <td>En pareja y familia rastreo a quién le sirve mi comodidad, y le doy tiempo de sesión al que menos habla.</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="banner sm anim" style="flex:0 0 auto">
+      Estos cinco no son fallas del estilo. <b>Son el estilo visto por su reverso</b>, y por eso se vigilan en supervisión.
+    </div>
+  </div>
+  <div class="s-foot"><span>Mi estilo terapéutico</span><span class="pg">09 / 10</span></div>
+</section>
+</div>
+
+<!-- ══════════════════════════════ 10 · CIERRE ══════════════════════════════ -->
+<div class="slide-wrap" data-title="Por quien es, no por lo que debería ser" data-sec="4">
+<section class="slide statement divider invert" data-sec="4" style="padding:44px 104px 54px">
+  <div data-stagger style="max-width:63%;position:relative;z-index:1">
+    <p class="div-kicker anim" style="margin-bottom:20px">Para cerrar</p>
+    <blockquote class="st-quote anim" style="max-width:27ch;font-size:var(--fs-2xl);line-height:1.18">Soy daltónico y tengo TDAH. <b>Veo el mundo, y a las personas, de una manera que no es la esperada.</b></blockquote>
+    <p class="anim" style="font-size:var(--fs-md);color:rgba(234,230,223,.82);line-height:1.52;margin:22px 0 0;max-width:54ch">
+      Percibo diferencias que otros no perciben, y no percibo diferencias que para otros son evidentes. Sé por el cuerpo que <b style="color:var(--fg-invert)">lo que se ve depende de la estructura del que mira</b>, no del mundo — y sé también que hay diferencias que yo no voy a ver nunca, por más que me esfuerce.
+    </p>
+    <p class="anim" style="font-family:var(--font-display);font-style:italic;font-size:var(--fs-lg);line-height:1.3;color:var(--fg-invert);margin:22px 0 0;max-width:48ch;border-left:3px solid var(--sec);padding-left:20px">
+      Mis dos diferencias se nombran como una falta. Vivirlas desde adentro me enseñó lo único que traigo entero a cada sesión: <b style="font-style:normal;font-weight:600;color:var(--sec)">cada persona vale por quien es, no por lo que debería ser.</b>
+    </p>
+    <p class="st-cite anim" style="color:rgba(234,230,223,.55);margin-top:24px">Gracias</p>
+  </div>
+  <div class="st-side" data-stagger style="border-color:rgba(234,230,223,.2);color:rgba(234,230,223,.72)">
+    <p class="label anim" style="color:var(--sec)">Por qué esto es clínico y no biográfico</p>
+    <p class="anim" style="margin-bottom:12px">Crecí dentro de un sistema que medía a la gente por lo que <b style="color:var(--fg-invert)">debía</b> ser. Mis dos diferencias me impidieron entrar en esa medida.</p>
+    <p class="anim" style="margin-bottom:12px">Por eso no normalizo: <b style="color:var(--fg-invert)">no comparo a nadie contra un modelo</b>, y trato el punto ciego propio como parte del encuadre, no como un defecto que esconder.</p>
+    <p class="anim" style="margin-bottom:0">Entro por el sentido, miro primero la estructura, saco el problema de la persona — y trabajo con la puerta abierta.</p>
+  </div>
+  <div class="s-foot"><span>Mi estilo terapéutico</span><span class="pg">10 / 10</span></div>
+</section>
+</div>
+</div><!-- /.deck -->
+</main>
+
+<nav class="hud" aria-label="Navegación de la presentación">
+  <button class="navbtn" id="prev" type="button" aria-label="Diapositiva anterior">
+    <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg>
+  </button>
+  <span class="counter" id="counter" aria-live="polite">1 / 10</span>
+  <button class="navbtn" id="next" type="button" aria-label="Diapositiva siguiente">
+    <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg>
+  </button>
+  <button class="navbtn" id="ovbtn" type="button" aria-label="Vista general de diapositivas (tecla O)">
+    <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M108,60v40a8,8,0,0,1-8,8H60a8,8,0,0,1-8-8V60a8,8,0,0,1,8-8h40A8,8,0,0,1,108,60Zm88-8H156a8,8,0,0,0-8,8v40a8,8,0,0,0,8,8h40a8,8,0,0,0,8-8V60A8,8,0,0,0,196,52Zm-96,96H60a8,8,0,0,0-8,8v40a8,8,0,0,0,8,8h40a8,8,0,0,0,8-8V156A8,8,0,0,0,100,148Zm96,0H156a8,8,0,0,0-8,8v40a8,8,0,0,0,8,8h40a8,8,0,0,0,8-8V156A8,8,0,0,0,196,148Z"/></svg>
+  </button>
+  <button class="navbtn" id="fsbtn" type="button" aria-label="Pantalla completa (tecla F)">
+    <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M216,48V96a8,8,0,0,1-16,0V56H160a8,8,0,0,1,0-16h48A8,8,0,0,1,216,48ZM96,200H56V160a8,8,0,0,0-16,0v48a8,8,0,0,0,8,8H96a8,8,0,0,0,0-16Zm112-48a8,8,0,0,0-8,8v40H160a8,8,0,0,0,0,16h48a8,8,0,0,0,8-8V160A8,8,0,0,0,208,152ZM48,104a8,8,0,0,0,8-8V56H96a8,8,0,0,0,0-16H48a8,8,0,0,0-8,8V96A8,8,0,0,0,48,104Z"/></svg>
+  </button>
+</nav>
+<p class="hint" aria-hidden="true"><kbd>←</kbd> <kbd>→</kbd> navegar · <kbd>O</kbd> vista general · <kbd>F</kbd> pantalla completa</p>
+
+<div class="overview" id="overview" role="dialog" aria-modal="true" aria-label="Vista general de diapositivas">
+  <div class="ov-head">
+    <h2>Vista general</h2>
+    <span>Clic en una miniatura para ir a ella · <kbd>Esc</kbd> u <kbd>O</kbd> para cerrar</span>
+  </div>
+  <div class="ov-grid" id="ovgrid"></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var deck     = document.getElementById('deck');
+  var wraps    = Array.prototype.slice.call(deck.querySelectorAll('.slide-wrap'));
+  var total    = wraps.length;
+  var bar      = document.getElementById('bar');
+  var counter  = document.getElementById('counter');
+  var prevBtn  = document.getElementById('prev');
+  var nextBtn  = document.getElementById('next');
+  var ovBtn    = document.getElementById('ovbtn');
+  var fsBtn    = document.getElementById('fsbtn');
+  var overview = document.getElementById('overview');
+  var ovGrid   = document.getElementById('ovgrid');
+  var current  = 0;
+  var ovBuilt  = false;
+
+  var SEC_COLOR = {
+    '0':'var(--primary)', '1':'var(--accent)', '2':'var(--primary)',
+    '3':'var(--sage)',    '4':'var(--warm)',   '5':'var(--accent)'
+  };
+  var SEC_NAME = {
+    '0':'Apertura', '1':'De dónde viene', '3':'Cómo trabajo',
+    '2':'Con quién y con qué', '4':'Mi firma y sus límites'
+  };
+  function secOf(w){ return w.dataset.sec || '0'; }
+
+  /* ---------- stagger: motion.csv #7 · 70 ms, máx. 8 escalones ---------- */
+  wraps.forEach(function(w){
+    var items = w.querySelectorAll('.anim');
+    for (var i = 0; i < items.length; i++){
+      items[i].style.setProperty('--i', Math.min(i, 8));
+    }
+  });
+
+  /* ---------- barra de progreso segmentada por sección ---------- */
+  var ticks = [];
+  wraps.forEach(function(w, i){
+    var t = document.createElement('i');
+    t.style.setProperty('--tick', SEC_COLOR[secOf(w)]);
+    bar.appendChild(t);
+    ticks.push(t);
+  });
+
+  /* ---------- escalado 16:9 sin deformar ---------- */
+  function fit(){
+    var pad = document.fullscreenElement ? 1 : 0.955;
+    var k = Math.min(window.innerWidth / 1280, window.innerHeight / 720) * pad;
+    deck.style.transform = 'translate(-50%,-50%) scale(' + k + ')';
+  }
+
+  /* ---------- navegación ---------- */
+  function render(){
+    wraps.forEach(function(w, i){
+      var on = (i === current);
+      w.classList.toggle('is-active', on);
+      w.setAttribute('aria-hidden', on ? 'false' : 'true');
+      ticks[i].classList.toggle('on', i <= current);
+    });
+    counter.textContent = (current + 1) + ' / ' + total;
+    prevBtn.disabled = (current === 0);
+    nextBtn.disabled = (current === total - 1);
+    if (ovBuilt){
+      var thumbs = ovGrid.querySelectorAll('.thumb');
+      for (var i = 0; i < thumbs.length; i++){
+        thumbs[i].classList.toggle('is-current', i === current);
+      }
+    }
+  }
+  function goTo(i){
+    var n = Math.max(0, Math.min(total - 1, i));
+    if (n === current) return;
+    current = n;
+    render();
+  }
+  function next(){ goTo(current + 1); }
+  function prev(){ goTo(current - 1); }
+
+  /* ---------- overview ---------- */
+  function sizeThumbs(){
+    var thumbs = ovGrid.querySelectorAll('.thumb');
+    for (var i = 0; i < thumbs.length; i++){
+      thumbs[i].style.setProperty('--ts', thumbs[i].clientWidth / 1280);
+    }
+  }
+  function buildOverview(){
+    if (ovBuilt) return;
+    var lastSec = null;
+    wraps.forEach(function(w, i){
+      var sec = secOf(w);
+      if (sec !== lastSec){
+        var h = document.createElement('div');
+        h.className = 'ov-sec';
+        h.style.setProperty('--tick', SEC_COLOR[sec]);
+        h.textContent = SEC_NAME[sec];
+        ovGrid.appendChild(h);
+        lastSec = sec;
+      }
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'thumb';
+      btn.setAttribute('aria-label', 'Ir a la diapositiva ' + (i + 1) + ': ' + (w.dataset.title || ''));
+      var clone = w.querySelector('.slide').cloneNode(true);
+      clone.removeAttribute('id');
+      var animated = clone.querySelectorAll('.anim');
+      for (var j = 0; j < animated.length; j++){ animated[j].classList.remove('anim'); }
+      btn.appendChild(clone);
+      var num = document.createElement('span');
+      num.className = 'num';
+      num.textContent = i + 1;
+      btn.appendChild(num);
+      btn.addEventListener('click', function(){ goTo(i); closeOverview(); });
+      ovGrid.appendChild(btn);
+    });
+    ovBuilt = true;
+    sizeThumbs();
+  }
+  function openOverview(){
+    buildOverview();
+    document.body.classList.add('ov-open');
+    overview.classList.add('is-open');
+    sizeThumbs();
+    render();
+    var cur = ovGrid.querySelectorAll('.thumb')[current];
+    if (cur){ cur.focus(); cur.scrollIntoView({block:'center'}); }
+  }
+  function closeOverview(){
+    overview.classList.remove('is-open');
+    document.body.classList.remove('ov-open');
+    fit();
+    ovBtn.focus();
+  }
+  function toggleOverview(){
+    overview.classList.contains('is-open') ? closeOverview() : openOverview();
+  }
+
+  /* ---------- pantalla completa ---------- */
+  function toggleFullscreen(){
+    if (document.fullscreenElement){
+      if (document.exitFullscreen) document.exitFullscreen();
+    } else {
+      var el = document.documentElement;
+      if (el.requestFullscreen) el.requestFullscreen().catch(function(){});
+    }
+  }
+
+  /* ---------- teclado ---------- */
+  document.addEventListener('keydown', function(e){
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var open = overview.classList.contains('is-open');
+    switch (e.key){
+      case 'ArrowRight': case 'PageDown':
+        if (!open){ e.preventDefault(); next(); } break;
+      case 'ArrowLeft': case 'PageUp':
+        if (!open){ e.preventDefault(); prev(); } break;
+      case ' ': case 'Spacebar':
+        if (!open){ e.preventDefault(); e.shiftKey ? prev() : next(); } break;
+      case 'Home':
+        e.preventDefault(); goTo(0); if (open) closeOverview(); break;
+      case 'End':
+        e.preventDefault(); goTo(total - 1); if (open) closeOverview(); break;
+      case 'o': case 'O':
+        e.preventDefault(); toggleOverview(); break;
+      case 'f': case 'F':
+        e.preventDefault(); toggleFullscreen(); break;
+      case 'Escape':
+        if (open){ e.preventDefault(); closeOverview(); } break;
+    }
+  });
+
+  /* ---------- swipe táctil ---------- */
+  var tx = 0, ty = 0, tt = 0;
+  document.addEventListener('touchstart', function(e){
+    if (e.changedTouches.length !== 1) return;
+    tx = e.changedTouches[0].clientX;
+    ty = e.changedTouches[0].clientY;
+    tt = Date.now();
+  }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if (overview.classList.contains('is-open')) return;
+    if (e.changedTouches.length !== 1) return;
+    var dx = e.changedTouches[0].clientX - tx;
+    var dy = e.changedTouches[0].clientY - ty;
+    if (Date.now() - tt > 800) return;
+    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    dx < 0 ? next() : prev();
+  }, {passive:true});
+
+  /* ---------- botones y ventana ---------- */
+  prevBtn.addEventListener('click', prev);
+  nextBtn.addEventListener('click', next);
+  ovBtn.addEventListener('click', toggleOverview);
+  fsBtn.addEventListener('click', toggleFullscreen);
+  window.addEventListener('resize', function(){ fit(); if (ovBuilt) sizeThumbs(); });
+  document.addEventListener('fullscreenchange', fit);
+
+  /* ---------- precarga de fotos para overview e impresión ---------- */
+  function eagerAll(){
+    var imgs = document.querySelectorAll('img[loading="lazy"]');
+    for (var i = 0; i < imgs.length; i++){ imgs[i].loading = 'eager'; }
+  }
+  window.addEventListener('load', function(){ setTimeout(eagerAll, 600); });
+  window.addEventListener('beforeprint', eagerAll);
+
+  /* ---------- la ayuda de teclado se retira sola ---------- */
+  var hint = document.querySelector('.hint');
+  var hintTimer;
+  function hideHintSoon(){
+    clearTimeout(hintTimer);
+    hint.classList.remove('gone');
+    hintTimer = setTimeout(function(){ hint.classList.add('gone'); }, 5000);
+  }
+  window.addEventListener('mousemove', hideHintSoon, {passive:true});
+  hideHintSoon();
+
+  fit();
+  render();
+})();
+</script>
+</body>
+</html>
