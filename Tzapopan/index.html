@@ -534,7 +534,7 @@ footer{
 </script>
 <script>
 (function(){
-  var k=(location.hash.match(/[0-9a-f]{64}/i)||[])[0]; if(!k) return;
+  var k=(location.hash.match(/^#([0-9a-f]{64}|[a-z2-9]{8})$/)||[])[1]; if(!k) return;
   var c=document.getElementById('caso'); c.hidden=false;
   c.querySelector('a.enlace').href='/supervision/#'+k;
   document.getElementById('intro').textContent='Tres documentos que se leen en orden:';
