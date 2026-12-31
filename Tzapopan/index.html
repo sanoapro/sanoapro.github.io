@@ -1,6 +1,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://sanoapro.github.io/Tzapopan/">
+<meta property="og:title" content="Martín Maldonado · Práctica Clínica Supervisada">
+<meta property="og:description" content="De dónde vengo y en qué se volvió una manera de trabajar.">
+<meta property="og:image" content="https://sanoapro.github.io/Tzapopan/portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <title>Tzapopan · Martín Maldonado</title>
 <meta name="description" content="Quién soy y Mi estilo terapéutico, de Martín Maldonado.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%238A3F07'/><text x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23FBF8F3' text-anchor='middle'>M</text></svg>">
@@ -389,6 +398,10 @@ footer{
   .anim{animation:none}
 }
 .tarjeta[hidden]{display:none}
+.retrato{display:block;width:160px;height:160px;border-radius:50%;object-fit:cover;border:4px solid var(--filo-caso);margin:0 0 1.25rem}
+.orden{margin:.5rem 0 0;padding-left:1.25rem;font-size:1.05rem;line-height:1.8}
+.orden li[hidden]{display:none}
+.tarjeta p.desc{font-style:italic}
 </style>
 
 <a class="salto" href="#contenido">Saltar al contenido</a>
@@ -402,11 +415,16 @@ footer{
 
   <header>
     <p class="kicker anim">Práctica Clínica Supervisada</p>
+    <img class="retrato anim" src="retrato.jpg" width="160" height="160" alt="Martín Maldonado">
     <h1 class="anim d1">Martín Maldonado</h1>
     <p class="lead anim d2">
-      <span id="intro">Dos documentos que se leen en orden: de dónde vengo
-      y en qué se volvió una manera de trabajar.</span>
+      <span id="intro">Dos documentos que se leen en orden:</span>
     </p>
+    <ul class="orden anim d2">
+      <li>De dónde vengo</li>
+      <li>En qué se volvió una manera de trabajar</li>
+      <li id="b3" hidden>Cómo se ve aplicada</li>
+    </ul>
     <hr class="regla">
   </header>
 
@@ -519,6 +537,7 @@ footer{
   var k=(location.hash.match(/[0-9a-f]{64}/i)||[])[0]; if(!k) return;
   var c=document.getElementById('caso'); c.hidden=false;
   c.querySelector('a.enlace').href='/supervision/#'+k;
-  document.getElementById('intro').textContent='Tres documentos que se leen en orden: de dónde vengo, en qué se volvió una manera de trabajar y cómo se ve aplicada.';
+  document.getElementById('intro').textContent='Tres documentos que se leen en orden:';
+  document.getElementById('b3').hidden=false;
 })();
 </script>
